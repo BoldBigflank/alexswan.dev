@@ -1,11 +1,20 @@
+const colors = require('tailwindcss/colors');
 const { spacing } = require('tailwindcss/defaultTheme');
 
 module.exports = {
-  mode: 'jit',
-  purge: ['./pages/**/*.{js,ts,jsx,tsx}', './components/**/*.{js,ts,jsx,tsx}'],
+  content: [
+    './pages/**/*.{js,ts,jsx,tsx}',
+    './components/**/*.{js,ts,jsx,tsx}',
+  ],
   darkMode: 'class', // or 'media' or 'class'
   theme: {
     extend: {
+      // Keep the Tailwind 2 default palette for these names
+      colors: {
+        green: colors.emerald,
+        yellow: colors.amber,
+        purple: colors.violet,
+      },
       typography: (theme) => ({
         DEFAULT: {
           css: {
@@ -44,16 +53,8 @@ module.exports = {
               'scroll-margin-top': spacing[32],
             },
             hr: { borderColor: theme('colors.gray.700') },
-            ol: {
-              li: {
-                '&:before': { color: theme('colors.gray.500') },
-              },
-            },
-            ul: {
-              li: {
-                '&:before': { backgroundColor: theme('colors.gray.500') },
-              },
-            },
+            'ol > li::marker': { color: theme('colors.gray.500') },
+            'ul > li::marker': { color: theme('colors.gray.500') },
             strong: { color: theme('colors.gray.300') },
             thead: {
               color: theme('colors.gray.100'),
@@ -67,9 +68,6 @@ module.exports = {
         },
       }),
     },
-  },
-  variants: {
-    typography: ['dark'],
   },
   plugins: [require('@tailwindcss/typography')],
 };

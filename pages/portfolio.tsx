@@ -96,6 +96,7 @@ export const Portfolio = (): JSX.Element => {
             <Image
               src="/images/emerald-serpent.png"
               alt="3d snake made of cubes with a 13 next to it"
+              loading="eager"
               style={{
                 width: '100%',
                 maxWidth: '400px',

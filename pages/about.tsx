@@ -16,11 +16,11 @@ export const About = (): JSX.Element => {
       <ul>
         <li>
           <a
-            href="https://twitter.com/BoldBigflank"
+            href="https://bsky.app/profile/boldbigflank.itch.io"
             target="_blank"
             rel="noreferrer"
           >
-            Twitter
+            BlueSky
           </a>
         </li>
         <li>

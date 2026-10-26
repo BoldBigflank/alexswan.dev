@@ -16,14 +16,14 @@ tags:
 
 The playdate is a little yellow device that has a crank. The screen is 1-bit (black or white with no greys) and the limited internet access and processing power mean the games that are built for it are generally small and cute.
 
-The most popular way to develop for the playdate is using the [Playdate SDK](https://play.date/dev/) and Lua, which I did for a recent [game jam game](https://boldbigflank.itch.io/one-man-threat-ops). 
+The most popular way to develop for the playdate is using the [Playdate SDK](https://play.date/dev/) and Lua, which I did for a recent [game jam game](https://boldbigflank.itch.io/one-man-threat-ops).
 
 ## The Problem
 
 The various components of my game need to respond to changes, but I don't want to wire every possible combination to another, since any added features would have a heavy refactoring cost. As an example, here's a couple cases where classes need to know the state of other classes:
 
-* The UI needs to know when a player's health changes or the timer increments
-* The game needs to know when mission objectives are completed, such as enemies dying or the player reaches a teleporter
+- The UI needs to know when a player's health changes or the timer increments
+- The game needs to know when mission objectives are completed, such as enemies dying or the player reaches a teleporter
 
 ## The Solution
 
@@ -71,6 +71,7 @@ Events = Events()
 ```
 
 Then I imported this in `main.lua`, the entry point for Playdate games
+
 ```lua:main.lua
 -- ... the rest of the imports
 import "scripts/events"
@@ -83,12 +84,14 @@ With this simple setup, any other classes in the game will have access to `Event
 ## Uses
 
 ### Keep track of mission objectives
+
 My Game Manager will need to know when every enemy on the level dies, or when the player reached a teleporter.
+
 ```lua:scripts/gameManager.lua
 class('GameSceneUI').extends(gfx.sprite)
 function GameManager:init()
     Events:on('enemy_killed', function()
-        self.enemyCount -= 1 
+        self.enemyCount -= 1
         self:checkWinConditions()
     end)
     Events:on('teleporter_reached', function()
@@ -98,7 +101,9 @@ end
 
 -- ... the checkWinConditions() function
 ```
+
 Then a barrel, enemy or player can emit those events
+
 ```ts:scripts/enemy.lua
 -- ...
 function Enemy:update()
@@ -108,6 +113,7 @@ function Enemy:update()
     end
 end
 ```
+
 ```ts:scripts/player.lua
 -- ...
 function Player:update()
@@ -134,6 +140,7 @@ end
 ```
 
 And then events are emitted like so:
+
 ```lua:scripts/player.lua
 function Player:takeDamage(amount)
     self.health = math.max(0, self.health - amount)
@@ -147,9 +154,10 @@ end
 This way we don't need to assign a variable and poll it every update to know when the value changes.
 
 ## More Useful Features
-* Multiple classes can listen for the same events. Not only would the game manager be interested when `enemy_killed` is emitted, other enemies could also listen and become inquisitive or enraged.
-* Expanding features later will have very little cost. For example, to create an Achievements system you can hook into existing events (like `enemies_killed`) without changing any other classes.
+
+- Multiple classes can listen for the same events. Not only would the game manager be interested when `enemy_killed` is emitted, other enemies could also listen and become inquisitive or enraged.
+- Expanding features later will have very little cost. For example, to create an Achievements system you can hook into existing events (like `enemies_killed`) without changing any other classes.
 
 ## Conclusion
 
-The Event system is a clean way to share information in a structured way. 
+The Event system is a clean way to share information in a structured way.
