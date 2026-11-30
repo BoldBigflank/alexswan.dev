@@ -38,7 +38,7 @@ const PortfolioCardMedia = ({
 }: {
   media: PortfolioMedia;
   title: string;
-}): JSX.Element => {
+}): React.JSX.Element => {
   switch (media.type) {
     case 'youtube':
       return (
@@ -94,7 +94,11 @@ const PortfolioCardMedia = ({
   }
 };
 
-const PortfolioCard = ({ item }: { item: PortfolioItem }): JSX.Element => {
+const PortfolioCard = ({
+  item,
+}: {
+  item: PortfolioItem;
+}): React.JSX.Element => {
   return (
     <Card
       variant="outlined"

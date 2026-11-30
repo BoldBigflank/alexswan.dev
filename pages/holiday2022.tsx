@@ -1,7 +1,7 @@
 import React from 'react';
 import Layout from '../components/Layout';
 
-export const Portfolio = (): JSX.Element => {
+export const Portfolio = (): React.JSX.Element => {
   return (
     <Layout
       customMeta={{

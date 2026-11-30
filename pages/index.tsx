@@ -11,7 +11,7 @@ type IndexProps = {
   posts: PostType[];
 };
 
-export const Index = ({ posts }: IndexProps): JSX.Element => {
+export const Index = ({ posts }: IndexProps): React.JSX.Element => {
   return (
     <Layout>
       <Image

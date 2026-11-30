@@ -34,7 +34,10 @@ type PostPageProps = {
   frontMatter: PostType;
 };
 
-const PostPage = ({ source, frontMatter }: PostPageProps): JSX.Element => {
+const PostPage = ({
+  source,
+  frontMatter,
+}: PostPageProps): React.JSX.Element => {
   const customMeta: MetaProps = {
     title: `${frontMatter.title} - Alex Swan`,
     description: frontMatter.description,
@@ -52,7 +55,13 @@ const PostPage = ({ source, frontMatter }: PostPageProps): JSX.Element => {
           {format(parseISO(frontMatter.date), 'MMMM dd, yyyy')}
         </p>
         <div className="prose dark:prose-dark">
-          <MDXRemote {...source} components={components} />
+          <MDXRemote
+            {...source}
+            // next-mdx-remote v3 mistypes `components` as a map of ReactNodes
+            components={
+              components as unknown as Record<string, React.ReactNode>
+            }
+          />
         </div>
       </article>
     </Layout>

@@ -15,7 +15,7 @@ import {
   startEngine,
 } from '@babylonjs/lite';
 
-export const Arcade = (): JSX.Element => {
+export const Arcade = (): React.JSX.Element => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [error, setError] = useState<string | null>(null);
   useEffect(() => {

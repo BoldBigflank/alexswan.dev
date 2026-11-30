@@ -5,7 +5,7 @@ import React from 'react';
 import MuiThemeProvider from '../components/MuiThemeProvider';
 import '../styles/globals.css';
 
-const MyApp = (props: AppProps): JSX.Element => {
+const MyApp = (props: AppProps): React.JSX.Element => {
   const { Component, pageProps } = props;
   return (
     <AppCacheProvider {...props}>

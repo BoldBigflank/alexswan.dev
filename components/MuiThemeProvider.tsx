@@ -6,7 +6,9 @@ type MuiThemeProviderProps = {
   children: React.ReactNode;
 };
 
-const MuiThemeProvider = ({ children }: MuiThemeProviderProps): JSX.Element => {
+const MuiThemeProvider = ({
+  children,
+}: MuiThemeProviderProps): React.JSX.Element => {
   const [mounted, setMounted] = React.useState(false);
   const { resolvedTheme } = useTheme();
 

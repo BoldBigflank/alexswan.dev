@@ -17,7 +17,7 @@ class MyDocument extends Document<DocumentProps & DocumentHeadTagsProps> {
   static getInitialProps = (ctx: DocumentContext) =>
     documentGetInitialProps(ctx);
 
-  render(): JSX.Element {
+  render(): React.JSX.Element {
     return (
       <Html lang="en" suppressHydrationWarning>
         <Head>

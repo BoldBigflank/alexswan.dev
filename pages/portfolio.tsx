@@ -246,7 +246,7 @@ const portfolioItems: PortfolioItem[] = [
   },
 ];
 
-export const Portfolio = (): JSX.Element => {
+export const Portfolio = (): React.JSX.Element => {
   return (
     <Layout
       customMeta={{
