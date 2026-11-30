@@ -1,13 +1,20 @@
+import { AppCacheProvider } from '@mui/material-nextjs/v16-pagesRouter';
 import { ThemeProvider } from 'next-themes';
 import type { AppProps } from 'next/app';
 import React from 'react';
+import MuiThemeProvider from '../components/MuiThemeProvider';
 import '../styles/globals.css';
 
-const MyApp = ({ Component, pageProps }: AppProps): JSX.Element => {
+const MyApp = (props: AppProps): JSX.Element => {
+  const { Component, pageProps } = props;
   return (
-    <ThemeProvider attribute="class" enableSystem={false} defaultTheme="dark">
-      <Component {...pageProps} />
-    </ThemeProvider>
+    <AppCacheProvider {...props}>
+      <ThemeProvider attribute="class" enableSystem={false} defaultTheme="dark">
+        <MuiThemeProvider>
+          <Component {...pageProps} />
+        </MuiThemeProvider>
+      </ThemeProvider>
+    </AppCacheProvider>
   );
 };
 

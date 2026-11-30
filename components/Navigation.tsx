@@ -12,9 +12,9 @@ const Navigation = (): JSX.Element => {
           Portfolio
         </span>
       </Link>
-      <Link href="/arcade" passHref>
+      {/* <Link href="/arcade" passHref>
         <span className="text-gray-900 dark:text-white pr-6 py-4">Arcade</span>
-      </Link>
+      </Link> */}
       <Link href="/about" passHref>
         <span className="text-gray-900 dark:text-white pr-6 py-4">About</span>
       </Link>

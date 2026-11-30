@@ -127,39 +127,7 @@ pre {
   font-weight: 600;
 }
 
-.half {
-  display: inline-block;
-  max-width: 50%;
-}
-
 video,
 img {
   max-width: 100%;
-}
-
-.portfolio-item {
-  padding: 24px 36px;
-  margin-bottom: 18px;
-  border-radius: 12px;
-  background-color: #1778b5;
-  color: white;
-}
-
-.portfolio-item a {
-  color: #e29e21;
-}
-.subtitle {
-  font-weight: 700;
-}
-.description {
-  padding-top: 12px;
-  font-size: 1.1em;
-}
-
-.playdate img {
-  background-color: #ffb738;
-  padding: 18px;
-  border-radius: 12px;
-  width: auto;
-  margin-top: 6px;
 }
